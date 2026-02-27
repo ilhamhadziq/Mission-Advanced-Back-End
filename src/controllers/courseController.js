@@ -9,3 +9,15 @@ exports.create = async (req, res) => {
   const data = await courseService.createCourse(req.body);
   res.json(data);
 };
+exports.getById = async (req, res) => {
+  const data = await courseService.getCourseById(req.params.id);
+  res.json(data);
+};
+
+exports.update = async (req, res) => {
+  const data = await courseService.updateCourse(
+    req.params.id,
+    req.body
+  );
+  res.json(data);
+};

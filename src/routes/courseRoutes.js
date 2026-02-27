@@ -4,5 +4,7 @@ const controller = require("../controllers/courseController");
 
 router.get("/course", controller.getAll);
 router.post("/course", controller.create);
+router.get("/course/:id", controller.getById);
+router.put("/course/:id", controller.update);
 
 module.exports = router;

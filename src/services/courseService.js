@@ -25,3 +25,39 @@ exports.createCourse = async (data) => {
   );
   return result.rows[0];
 };
+// GET BY ID
+exports.getCourseById = async (id) => {
+  const result = await db.query(
+    "SELECT * FROM courses WHERE id = $1",
+    [id]
+  );
+  return result.rows[0];
+};
+
+// UPDATE
+exports.updateCourse = async (id, data) => {
+  const result = await db.query(
+    `UPDATE courses
+     SET title=$1,
+         description=$2,
+         price=$3,
+         rating=$4,
+         thumbnail=$5,
+         mentor=$6,
+         mentor_image=$7
+     WHERE id=$8
+     RETURNING *`,
+    [
+      data.title,
+      data.description,
+      data.price,
+      data.rating,
+      data.thumbnail,
+      data.mentor,
+      data.mentor_image,
+      id,
+    ]
+  );
+
+  return result.rows[0];
+};
