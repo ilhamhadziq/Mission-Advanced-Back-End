@@ -6,5 +6,6 @@ router.get("/course", controller.getAll);
 router.post("/course", controller.create);
 router.get("/course/:id", controller.getById);
 router.put("/course/:id", controller.update);
+router.delete("/course/:id", controller.remove);
 
 module.exports = router;

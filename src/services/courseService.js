@@ -59,5 +59,12 @@ exports.updateCourse = async (id, data) => {
     ]
   );
 
+  
   return result.rows[0];
 };
+//DELETE
+  exports.deleteCourse = async (id) => {
+    const query = "DELETE FROM courses WHERE id = $1";
+    await db.query(query, [id]);
+  };
+  

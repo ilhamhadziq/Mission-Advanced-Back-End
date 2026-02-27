@@ -21,3 +21,12 @@ exports.update = async (req, res) => {
   );
   res.json(data);
 };
+exports.remove = async (req, res) => {
+  const { id } = req.params;
+
+  await courseService.deleteCourse(id);
+
+  res.json({
+    message: "Course berhasil dihapus",
+  });
+};
