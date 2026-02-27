@@ -1,0 +1,33 @@
+# ======================
+# NODE.JS
+# ======================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ======================
+# ENVIRONMENT VARIABLES
+# ======================
+.env
+.env.local
+
+# ======================
+# LOG FILES
+# ======================
+logs/
+*.log
+
+# ======================
+# DATABASE / LOCAL FILE
+# ======================
+*.sqlite
+*.db
+
+# ======================
+# IDE / EDITOR
+# ======================
+.vscode/
+.idea/
+*.swp
+.DS_Store
