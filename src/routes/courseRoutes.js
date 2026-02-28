@@ -6,7 +6,14 @@ const upload = require("../middlewares/uploadMiddleware");
 
 router.use(verifyToken);
 router.get("/course", controller.getAll);
-router.post("/course", controller.create);
+router.post(
+  "/course",
+  upload.fields([
+    { name: "thumbnail", maxCount: 1 },
+    { name: "mentor_image", maxCount: 1 },
+  ]),
+  controller.create
+);
 router.get("/course/:id", controller.getById);
 router.put("/course/:id", controller.update);
 router.delete("/course/:id", controller.remove);

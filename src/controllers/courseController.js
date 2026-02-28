@@ -6,8 +6,26 @@ exports.getAll = async (req, res) => {
 };
 
 exports.create = async (req, res) => {
-  const data = await courseService.createCourse(req.body);
-  res.json(data);
+  try {
+    const thumbnail = req.files?.thumbnail?.[0]?.filename;
+    const mentorImage = req.files?.mentor_image?.[0]?.filename;
+
+    const data = await courseService.createCourse({
+      ...req.body,
+      thumbnail: thumbnail ? `/uploads/${thumbnail}` : null,
+      mentor_image: mentorImage ? `/uploads/${mentorImage}` : null,
+    });
+
+    res.json({
+      success: true,
+      data,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
 };
 exports.getById = async (req, res) => {
   const data = await courseService.getCourseById(req.params.id);
