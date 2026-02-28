@@ -1,8 +1,42 @@
 const db = require("../config/db");
 
-// GET
-exports.getAllCourses = async () => {
-  const result = await db.query("SELECT * FROM courses");
+exports.getAllCourses = async (queryParams = {}) => {
+  const { search, sort, mentor, rating } = queryParams;
+
+  let baseQuery = "SELECT * FROM courses";
+  let conditions = [];
+  let values = [];
+
+  // SEARCH (ILIKE)
+  if (search) {
+    values.push(`%${search}%`);
+    conditions.push(`title ILIKE $${values.length}`);
+  }
+
+  // FILTER: mentor
+  if (mentor) {
+    values.push(mentor);
+    conditions.push(`mentor = $${values.length}`);
+  }
+
+  // FILTER: rating
+  if (rating) {
+    values.push(rating);
+    conditions.push(`rating = $${values.length}`);
+  }
+
+  // WHERE
+  if (conditions.length > 0) {
+    baseQuery += " WHERE " + conditions.join(" AND ");
+  }
+
+  // SORT 
+  const allowedSort = ["price", "rating", "title"];
+  if (sort && allowedSort.includes(sort)) {
+    baseQuery += ` ORDER BY ${sort}`;
+  }
+
+  const result = await db.query(baseQuery, values);
   return result.rows;
 };
 
@@ -66,5 +100,4 @@ exports.updateCourse = async (id, data) => {
   exports.deleteCourse = async (id) => {
     const query = "DELETE FROM courses WHERE id = $1";
     await db.query(query, [id]);
-  };
-  
+};

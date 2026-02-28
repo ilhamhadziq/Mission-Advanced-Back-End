@@ -1,7 +1,7 @@
 const courseService = require("../services/courseService");
 
 exports.getAll = async (req, res) => {
-  const data = await courseService.getAllCourses();
+  const data = await courseService.getAllCourses(req.query);
   res.json(data);
 };
 
